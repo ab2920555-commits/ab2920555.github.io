@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine? ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9aaf, #ff4f87);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 390px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px #a0005055;
+    color: white;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 75px;
+    animation: beat 1s infinite;
+    margin: 20px;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    transition: .3s;
+}
+
+#yes {
+    background: #ff0066;
+    color: white;
+}
+
+#no {
+    background: white;
+    color: #ff2875;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating {
+    position: absolute;
+    bottom: -30px;
+    animation: naik 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>di buat oleh dilan</h1>
+    
+
+    <h1>Hai, Kamu! 🥺❤️</h1>
+
+    <div class="heart">💗</div>
+
+    <p>
+        Aku punya sesuatu yang ingin aku
+        sampaikan ke kamu...
+        <br><br>
+        Sebenarnya aku nyaman banget sama kamu.
+        Aku ingin jadi seseorang yang spesial
+        di hidup kamu.
+        <br><br>
+        Jadi, aku mau tanya sesuatu...
+    </p>
+
+    <h1>Will You Be My Girlfriend? 💍</h1>
+
+    <button id="yes" onclick="terima()">
+        YES ❤️
+    </button>
+
+    <button id="no" onclick="tolak()">
+        NO 🥺
+    </button>
+
+    <div id="result">
+        <div class="heart">💖</div>
+        <h1>YEAYYYY!!! 🥰</h1>
+        <p>
+            Mulai hari ini, boleh ya aku jadi
+            seseorang yang selalu berusaha
+            membuat kamu bahagia?
+            <br><br>
+            Terima kasih sudah menerima aku.
+            I LOVE YOU! ❤️
+        </p>
+        <h2>❤️ FOREVER WITH YOU ❤️</h2>
+    </div>
+
+</div>
+
+<script>
+let noCount = 0;
+
+function terima() {
+    document.getElementById("result").style.display = "block";
+    document.querySelectorAll(".card > p, .card > h1, .card > .heart, .card > button")
+    .forEach(el => el.style.display = "none");
+}
+
+function tolak() {
+    const messages = [
+        "Yakin nih? 🥺",
+        "Coba pikir lagi dong ❤️",
+        "Aku bakal berusaha bikin kamu bahagia 🥹",
+        "Kasih aku kesempatan ya 💗"
+    ];
+
+    document.getElementById("no").innerText =
+        messages[noCount % messages.length];
+
+    noCount++;
+}
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️","💗","💕","💖","💘"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
